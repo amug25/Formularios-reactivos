@@ -1,6 +1,12 @@
 import { JsonPipe } from '@angular/common';
-import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 
 @Component({
   selector: 'app-basic-page',
@@ -8,9 +14,17 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
   templateUrl: './basic-page.html',
 })
 export class BasicPage {
-  myForm = new FormGroup({
-    name: new FormControl(''),
-    price: new FormControl(0),
-    inStorage: new FormControl(0),
+  private fb = inject(FormBuilder); //fb= formBuilder
+
+  myForm = this.fb.group({
+    name: ['', [, Validators.minLength(3)]],
+    price: [0, [Validators.required, Validators.min(10)]],
+    inStorage: [0, [Validators.required, Validators.min(0)]],
   });
+
+  // myForm = new FormGroup({
+  //   name: new FormControl('', [], []),
+  //   price: new FormControl(0),
+  //   inStorage: new FormControl(0),
+  // });
 }
