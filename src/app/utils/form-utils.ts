@@ -1,5 +1,12 @@
 import { AbstractControl, FormArray, FormGroup, ValidationErrors } from '@angular/forms';
 
+async function sleep() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(true);
+    }, 2500);
+  });
+}
 export class FormUtils {
   // Expresiones regulares
   static namePattern = '([a-zA-Z]+) ([a-zA-Z]+)';
@@ -27,6 +34,12 @@ export class FormUtils {
 
         case 'email':
           return `El valor ingresado no es un correo electrónico`;
+
+        case 'emailTaken':
+          return `El correo electrónico ya está siendo usado por otro usuario`;
+
+        case 'noStrider':
+          return `No se puede usar ese nombre de usuario, es restringido`;
 
         case 'pattern':
           if (errors['pattern'].requiredPattern === FormUtils.emailPattern) {
@@ -74,5 +87,26 @@ export class FormUtils {
 
       return field1Value === field2Value ? null : { passwordNotEqual: true };
     };
+  }
+
+  static async chekingServerResponse(control: AbstractControl): Promise<ValidationErrors | null> {
+    console.log('Validando contra servidor'); //Si tengo un campo que no cumple los controles de validación síncronos (preferentes), para qué voy a mandar esto? No lo veremos
+
+    await sleep(); //2'5 segundos
+    const formValue = control.value;
+
+    if (formValue === 'hola@mundo.com') {
+      return {
+        emailTaken: true,
+      };
+    }
+
+    return null;
+  }
+
+  static notStrider(control: AbstractControl): ValidationErrors | null {
+    const value = control.value;
+
+    return value === 'strider' ? { noStrider: true } : null;
   }
 }

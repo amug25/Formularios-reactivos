@@ -21,13 +21,18 @@ export class RegisterPage {
   myForm: FormGroup = this.fb.group(
     {
       name: ['', [Validators.required, Validators.pattern(FormUtils.namePattern)]],
-      email: ['', [Validators.required, Validators.pattern(FormUtils.emailPattern)]],
+      email: [
+        '',
+        [Validators.required, Validators.pattern(FormUtils.emailPattern)],
+        [FormUtils.chekingServerResponse],
+      ],
       username: [
         '',
         [
           Validators.required,
           Validators.minLength(6),
           Validators.pattern(FormUtils.notOnlySpacesPattern),
+          FormUtils.notStrider,
         ],
       ],
       password: ['', [Validators.required, Validators.minLength(6)]],
