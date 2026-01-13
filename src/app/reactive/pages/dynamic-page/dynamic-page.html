@@ -1,16 +1,16 @@
 <h2>Reactivos: <small> Dinámicos </small></h2>
 <hr />
 
-<form autocomplete="off" [formGroup]="myForm">
+<form autocomplete="off" [formGroup]="myForm" (ngSubmit)="onSubmit()">
   <!-- Nombre -->
   <div class="mb-3 row">
     <label class="col-sm-3 col-form-label">Nombre</label>
     <div class="col-sm-9">
       <input class="form-control" placeholder="Nombre de la persona" formControlName="name" />
-
-      @if (formUtils.isValidField(myForm, 'name')) {
-
-      <span class="form-text text-danger"> {{ formUtils.getFieldError(myForm, 'name') }} </span>
+      @if ( formUtils.isValidField(myForm, 'name')) {
+      <span class="form-text text-danger">
+        {{ formUtils.getFieldError(myForm, 'name') }}
+      </span>
       }
     </div>
   </div>
@@ -20,9 +20,17 @@
     <label class="col-sm-3 col-form-label">Agregar</label>
     <div class="col-sm-9">
       <div class="input-group">
-        <input class="form-control" placeholder="Agregar favorito" />
+        <input
+          class="form-control"
+          placeholder="Agregar favorito"
+          [formControl]="newFavourite"
+          (keydown.enter)="onAddToFavorites()"
+          (keydown.enter)="$event.preventDefault()"
+        />
 
-        <button class="btn btn-outline-primary" type="button">Agregar favorito</button>
+        <button class="btn btn-outline-primary" type="button" (click)="onAddToFavorites()">
+          Agregar favorito
+        </button>
       </div>
     </div>
   </div>
@@ -32,22 +40,28 @@
     <label class="col-sm-3 col-form-label">Favoritos</label>
 
     <div class="col-sm-9" formArrayName="favouriteGames">
-      @for (favouriteGame of favouriteGames.controls ; track $index; let i=$index) {
-
+      @for (favoriteGame of favouriteGames.controls; track $index; let i = $index) {
       <div class="mb-1">
         <div class="input-group">
           <input class="form-control" [formControlName]="i" />
 
-          <button class="btn btn-outline-danger" type="button">Eliminar</button>
+          <button class="btn btn-outline-danger" type="button" (click)="onDeleteFavorite(i)">
+            Eliminar
+          </button>
         </div>
 
-        @if (formUtils.isValidFieldInArray(favouriteGames, i)) {
-
+        @if ( formUtils.isValidFieldInArray(favouriteGames, i)) {
         <span class="form-text text-danger">
-          {{ formUtils.getFieldErrorinArray(favouriteGames, i) }}
+          {{ formUtils.getFieldErrorInArray(favouriteGames, i) }}
         </span>
+        <!-- <span class="form-text text-danger">
+            {{ formUtils.getFieldError(myForm, "name") }}
+          </span> -->
         }
       </div>
+
+      } @if ( formUtils.isValidField(myForm, 'favouriteGames')) {
+      <span class="form-text text-danger"> Debe de tener al menos 2 juegos. </span>
       }
     </div>
   </div>
@@ -71,5 +85,5 @@
 <br />
 
 <span>Agregar Juego</span>
-<!-- <pre>{{ 'object' | json }}</pre>
-<pre>{{ 'object' | json }}</pre> -->
+<pre>{{ myForm.controls['favouriteGames'].errors | json }}</pre>
+<pre>{{ myForm.controls['favouriteGames'].value | json }}</pre>

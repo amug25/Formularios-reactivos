@@ -1,6 +1,9 @@
 import { FormArray, FormGroup, ValidationErrors } from '@angular/forms';
 
 export class FormUtils {
+  static getFieldErrorInArray(arg0: any, _t37: number) {
+    throw new Error('Method not implemented.');
+  }
   //expresiones válidas
 
   static getTextError(errors: ValidationErrors) {
